@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate Learning Portals in 2026: What Works, What Doesn't, and What to Build Instead</title>
+<meta name="description" content="A guide for HR directors and operations leads on building internal learning portals that employees actually use — not just ones that look good in a board presentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #faf8f3;
+    --white:    #ffffff;
+    --ink:      #18181a;
+    --mid:      #46464a;
+    --soft:     #96969e;
+    --rule:     #e2e0da;
+    --orange:   #d4500a;
+    --orange-l: #fdf1ea;
+    --sand:     #ede9df;
+    --blue:     #1a4b8c;
+    --blue-l:   #edf2fc;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  /* ── TICKER BAND ── */
+  .ticker-band {
+    background: var(--orange);
+    overflow: hidden;
+    height: 34px;
+    display: flex;
+    align-items: center;
+  }
+
+  .ticker-track {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker 28s linear infinite;
+    gap: 0;
+  }
+
+  .ticker-track span {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.85);
+    font-weight: 500;
+    padding: 0 28px;
+  }
+
+  .ticker-track span::after {
+    content: '·';
+    margin-left: 28px;
+    color: rgba(255,255,255,.4);
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 56px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 0 var(--rule);
+  }
+
+  .logo {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    text-decoration: none;
+  }
+
+  .logo-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .logo-sub {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  nav { display: flex; gap: 32px; align-items: center; }
+
+  nav a {
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--soft);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color .2s;
+  }
+
+  nav a:hover { color: var(--orange); }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 520px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .hero-left {
+    background: var(--ink);
+    padding: 64px 56px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* crosshatch pattern */
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,.025) 0,
+        rgba(255,255,255,.025) 1px,
+        transparent 1px,
+        transparent 12px
+      );
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5.5vw, 5.2rem);
+    line-height: 0.94;
+    letter-spacing: 0.02em;
+    color: #f0ede6;
+    position: relative;
+  }
+
+  h1 .accent { color: var(--orange); }
+
+  .hero-left-bottom {
+    margin-top: 44px;
+    position: relative;
+  }
+
+  .hero-lead {
+    font-size: 1rem;
+    color: #7a7a78;
+    max-width: 420px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .hero-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .chip {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.1);
+    color: #7a7a78;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .hero-right {
+    background: var(--orange);
+    padding: 64px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .hero-stat-row {
+    border-bottom: 1px solid rgba(255,255,255,.25);
+    padding-bottom: 24px;
+  }
+
+  .hero-stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-stat-label {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,.65);
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  /* ── CONTENT WRAP ── */
+  .content-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 56px;
+    display: grid;
+    grid-template-columns: 1fr 284px;
+    gap: 0;
+  }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .content-wrap { grid-template-columns: 1fr; padding: 0 20px; }
+    .aside { display: none; }
+    header { padding: 0 20px; }
+    nav { display: none; }
+    .hero-left { padding: 52px 20px; }
+    .ticker-band { display: none; }
+  }
+
+  /* ── ARTICLE ── */
+  .article {
+    padding: 60px 60px 100px 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  .article h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    line-height: 1.05;
+    margin: 60px 0 16px;
+  }
+
+  .article h2:first-of-type { margin-top: 0; }
+
+  .article h2 .h2-num {
+    font-size: 0.85rem;
+    color: var(--orange);
+    letter-spacing: 0.1em;
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .article h3 {
+    font-size: 0.72rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 500;
+    margin: 40px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .article p { margin-bottom: 22px; color: var(--mid); }
+  .article strong { color: var(--ink); }
+
+  .article a {
+    color: var(--orange);
+    text-decoration: none;
+    border-bottom: 1.5px solid rgba(212,80,10,.28);
+    transition: border-color .2s;
+  }
+  .article a:hover { border-color: var(--orange); }
+
+  /* pull quote */
+  .pq {
+    display: grid;
+    grid-template-columns: 4px 1fr;
+    gap: 24px;
+    margin: 36px 0;
+    align-items: start;
+  }
+
+  .pq-bar { background: var(--orange); border-radius: 2px; }
+
+  .pq-text {
+    font-family: 'Lora', serif;
+    font-size: 1.22rem;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  /* two-column boxes */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 28px 0 36px;
+  }
+
+  .col-box {
+    background: var(--white);
+    padding: 22px 20px;
+    transition: background .15s;
+  }
+
+  .col-box:hover { background: var(--orange-l); }
+
+  .col-box-head {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+
+  .col-box p {
+    font-size: 0.88rem;
+    color: var(--soft);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* timeline list */
+  .timeline {
+    list-style: none;
+    margin: 16px 0 28px;
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--rule);
+  }
+
+  .timeline li {
+    position: relative;
+    margin-bottom: 28px;
+    font-size: 0.95rem;
+    color: var(--mid);
+  }
+
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--orange);
+    z-index: 1;
+  }
+
+  .timeline li strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+
+  /* comparison table */
+  .ct {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0;
+    font-size: 0.88rem;
+  }
+
+  .ct thead tr { background: var(--ink); }
+
+  .ct th {
+    padding: 11px 16px;
+    text-align: left;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #aaa;
+    font-weight: 500;
+  }
+
+  .ct td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--mid);
+    vertical-align: top;
+  }
+
+  .ct tr:hover td { background: var(--orange-l); }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .badge.y  { background: #e8f5ee; color: #1d6b44; }
+  .badge.n  { background: var(--orange-l); color: var(--orange); }
+  .badge.p  { background: var(--sand); color: #5a5040; }
+
+  /* callout box */
+  .callout {
+    background: var(--blue-l);
+    border: 1px solid #c5d7f5;
+    border-left: 3px solid var(--blue);
+    padding: 18px 24px;
+    margin: 28px 0;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .callout p {
+    font-size: 0.91rem;
+    color: #1a3060;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* numbered steps */
+  .steps {
+    list-style: none;
+    margin: 16px 0 28px;
+    counter-reset: step;
+  }
+
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+    font-size: 0.93rem;
+    color: var(--mid);
+  }
+
+  .steps li::before {
+    content: counter(step);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--orange);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── ASIDE ── */
+  .aside {
+    padding: 60px 0 100px 38px;
+  }
+
+  .aside-section { margin-bottom: 36px; }
+
+  .aside-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--soft);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .toc a {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--soft);
+    text-decoration: none;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(0,0,0,.04);
+    line-height: 1.4;
+    transition: color .2s, padding-left .2s;
+  }
+
+  .toc a:hover { color: var(--orange); padding-left: 6px; }
+
+  /* aside CTA */
+  .aside-cta {
+    background: var(--ink);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .aside-cta-stripe {
+    height: 5px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--orange) 0px,
+      var(--orange) 10px,
+      transparent 10px,
+      transparent 14px
+    );
+  }
+
+  .aside-cta-body { padding: 20px; }
+
+  .aside-cta-body p {
+    font-size: 0.82rem;
+    color: #666660;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .aside-cta-body a {
+    display: block;
+    background: var(--orange);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 11px 16px;
+    text-decoration: none;
+    border-radius: 2px;
+    border: none;
+    transition: opacity .2s;
+  }
+
+  .aside-cta-body a:hover { opacity: .88; }
+
+  /* aside issue card */
+  .issue-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    padding: 16px;
+    margin-top: 8px;
+    border-radius: 2px;
+  }
+
+  .issue-card-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .issue-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--mid);
+    padding: 5px 0;
+    border-bottom: 1px dotted var(--rule);
+  }
+
+  .issue-item:last-child { border-bottom: none; }
+
+  .issue-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 32px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.76rem;
+    color: #484844;
+  }
+
+  footer a { color: #484844; text-decoration: none; transition: color .2s; }
+  footer a:hover { color: var(--orange); }
+
+  /* ── ANIM ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero  { animation: fadeUp .5s ease both; }
+  .content-wrap { animation: fadeUp .5s .12s ease both; }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-band">
+  <div class="ticker-track">
+    <span>Corporate Learning Portals</span>
+    <span>Employee Training Infrastructure</span>
+    <span>Internal Knowledge Systems</span>
+    <span>HR Technology 2026</span>
+    <span>L&D Operations</span>
+    <span>Portal Implementation</span>
+    <span>Corporate Learning Portals</span>
+    <span>Employee Training Infrastructure</span>
+    <span>Internal Knowledge Systems</span>
+    <span>HR Technology 2026</span>
+    <span>L&D Operations</span>
+    <span>Portal Implementation</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">
+    <span class="logo-main">PortalOps</span>
+    <span class="logo-sub">Magazine</span>
+  </a>
+  <nav>
+    <a href="#">Analysis</a>
+    <a href="#">Guides</a>
+    <a href="#">Case Studies</a>
+    <a href="#">About</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <div class="hero-eyebrow">Corporate Learning · HR Technology · 2026</div>
+      <h1>YOUR LEARNING<br>PORTAL <span class="accent">ISN'T</span><br>WORKING.<br>HERE'S WHY.</h1>
+    </div>
+    <div class="hero-left-bottom">
+      <p class="hero-lead">Most internal training portals get built once, handed to HR, and quietly abandoned. The problem is almost never the content — it's the architecture.</p>
+      <div class="hero-chips">
+        <span class="chip">⏱ 11 min</span>
+        <span class="chip">May 2026</span>
+        <span class="chip">HR · L&D · IT</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-row">
+      <div class="hero-stat-num">71%</div>
+      <div class="hero-stat-label">of employees say their company's internal training portal is harder to use than a public streaming service</div>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat-num">38%</div>
+      <div class="hero-stat-label">of corporate learning portals are rebuilt or replaced within four years of launch</div>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat-num">$240K</div>
+      <div class="hero-stat-label">estimated annual productivity cost for a 1,000-employee company running a poorly adopted learning portal</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<div class="content-wrap">
+  <article class="article">
+
+    <p>There's a particular kind of corporate project that gets approved enthusiastically, launched with a company-wide email, and then quietly forgotten within six months. The internal learning portal is probably the most common example.</p>
+
+    <p>Not because the idea is wrong. Companies genuinely need a way to onboard new employees consistently, run compliance training, and help people develop skills without flying them to conferences. The portal is the right answer to a real problem. But the gap between a portal that works and one that employees resent — or simply ignore — is almost entirely determined by decisions made well before any design mockup gets opened.</p>
+
+    <h2><span class="h2-num">01 —</span> The architecture problem nobody talks about</h2>
+
+    <p>Most learning portal projects start from the wrong direction. Someone in HR identifies a training gap, gets budget approval, picks a platform, and starts uploading content. The portal launches. Usage is high in the first two weeks — mandatory training will do that — and then falls off a cliff.</p>
+
+    <p>What didn't get designed: the system of reasons an employee would open the portal voluntarily. Without that system, the portal is just another compliance checkbox. And compliance checkboxes don't retain knowledge, build skills, or change behavior.</p>
+
+    <div class="pq">
+      <div class="pq-bar"></div>
+      <div class="pq-text">"The question isn't whether employees will complete mandatory training. They will. The question is whether they'll come back on their own — and that's entirely an architecture and experience question."</div>
+    </div>
+
+    <p>The architecture of a high-performing learning portal isn't complicated. But it requires making deliberate choices about three things that most implementations leave to chance: how the portal fits into existing workflows, what triggers an employee to open it on their own, and how the system communicates progress back to both the learner and their manager.</p>
+
+    <h2><span class="h2-num">02 —</span> What "good" actually looks like in 2026</h2>
+
+    <p>The reference point has shifted. Employees now compare their company's learning portal to Netflix, Duolingo, and YouTube — not to the SharePoint folder it replaced. That's a brutal standard for most enterprise tools to meet. But the core expectations aren't actually that hard to satisfy:</p>
+
+    <div class="two-col">
+      <div class="col-box">
+        <div class="col-box-head">Search that works</div>
+        <p>Employees shouldn't have to know the name of a course to find relevant content. Full-text search across video transcripts, documents, and module descriptions is table stakes in 2026 — and still missing from more portals than you'd think.</p>
+      </div>
+      <div class="col-box">
+        <div class="col-box-head">Progress that persists</div>
+        <p>Starting a module on desktop and finishing it on a phone sounds basic. It is basic. But it requires a data architecture decision made early in development — and it's frequently absent in portals built on older frameworks.</p>
+      </div>
+      <div class="col-box">
+        <div class="col-box-head">Personalised paths</div>
+        <p>The onboarding path for a sales hire should look different from the one for an engineer. Most portals can't do this without significant manual admin overhead — which means it doesn't happen, and everyone gets the same generic programme.</p>
+      </div>
+      <div class="col-box">
+        <div class="col-box-head">Manager visibility</div>
+        <p>HR shouldn't be the only ones who can see training progress. Direct managers need a lightweight view of their team's completion status without logging into an admin dashboard they'll never actually open.</p>
+      </div>
+      <div class="col-box">
+        <div class="col-box-head">Notifications that aren't noise</div>
+        <p>Most portal notification systems are either off entirely or set to maximum aggression. The right model is context-aware nudges — triggered by role, deadline proximity, and actual usage patterns — not a weekly blast to the whole company.</p>
+      </div>
+      <div class="col-box">
+        <div class="col-box-head">Content that doesn't age badly</div>
+        <p>An authoring system that non-technical HR staff can actually use — without raising a dev ticket every time a compliance module needs updating — determines whether content stays current or slowly becomes embarrassing.</p>
+      </div>
+    </div>
+
+    <p>None of these are exotic requirements. But delivering all six of them reliably, at scale, with content managed by HR teams who have other jobs to do — that's where the implementation gets hard.</p>
+
+    <h2><span class="h2-num">03 —</span> Off-the-shelf vs custom: where the decision actually lives</h2>
+
+    <p>The standard advice — "use an off-the-shelf platform unless you have very specific needs" — is reasonable as a starting point. It breaks down when you look at what "specific needs" actually covers in practice.</p>
+
+    <table class="ct">
+      <thead>
+        <tr>
+          <th>Requirement</th>
+          <th>Generic SaaS LMS</th>
+          <th>Customised open-source</th>
+          <th>Custom build</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Active Directory / SSO integration</td>
+          <td><span class="badge y">Standard</span></td>
+          <td><span class="badge y">Plugin</span></td>
+          <td><span class="badge y">Native</span></td>
+        </tr>
+        <tr>
+          <td>Role-based learning paths</td>
+          <td><span class="badge p">Limited</span></td>
+          <td><span class="badge p">Moderate</span></td>
+          <td><span class="badge y">Full</span></td>
+        </tr>
+        <tr>
+          <td>HRIS data sync (BambooHR, Workday, SAP)</td>
+          <td><span class="badge p">Partial</span></td>
+          <td><span class="badge p">Custom work</span></td>
+          <td><span class="badge y">Full</span></td>
+        </tr>
+        <tr>
+          <td>Custom completion logic and rules</td>
+          <td><span class="badge n">No</span></td>
+          <td><span class="badge p">Possible</span></td>
+          <td><span class="badge y">Yes</span></td>
+        </tr>
+        <tr>
+          <td>White-label / full brand control</td>
+          <td><span class="badge n">No</span></td>
+          <td><span class="badge y">Yes</span></td>
+          <td><span class="badge y">Yes</span></td>
+        </tr>
+        <tr>
+          <td>Manager self-serve reporting</td>
+          <td><span class="badge p">Basic</span></td>
+          <td><span class="badge p">Configurable</span></td>
+          <td><span class="badge y">Custom</span></td>
+        </tr>
+        <tr>
+          <td>Content migration from legacy system</td>
+          <td><span class="badge p">Manual</span></td>
+          <td><span class="badge p">Partial</span></td>
+          <td><span class="badge y">Planned</span></td>
+        </tr>
+        <tr>
+          <td>Per-seat cost at 500+ users</td>
+          <td><span class="badge n">Scales up</span></td>
+          <td><span class="badge y">Low</span></td>
+          <td><span class="badge y">None</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>For companies with standard use cases and under 300 learners, a SaaS platform is almost always the right starting point. Above that threshold — or with any of rows 3–6 as hard requirements — the economics of the options start to look quite different over a three-year horizon.</p>
+
+    <h3>The integration question is the real deciding factor</h3>
+
+    <p>Most learning portal projects underestimate integration complexity by a factor of two or three. Connecting a portal to an HRIS system isn't just an API call — it's a data mapping exercise, a permissions negotiation, and an ongoing maintenance commitment. Every time your HRIS vendor releases an update, something downstream needs to be checked.</p>
+
+    <p>Teams that scope integration as a post-launch task rather than a core architectural decision consistently end up with portals that have a "sync" button someone in IT has to click manually every Friday morning. That's not a minor inconvenience. It's a structural fragility that eventually fails at the worst possible moment — usually during an audit.</p>
+
+    <h2><span class="h2-num">04 —</span> The rollout timeline that actually works</h2>
+
+    <p>Most portal launches fail because of timeline compression at the end, not because of technical problems in the middle. The project runs behind, launch pressure builds, and the pilot phase gets cut. Then it goes live to 800 people before anyone's confirmed that the SSO works reliably or that the mobile experience is usable.</p>
+
+    <p>A realistic rollout for a mid-size corporate portal — 200 to 2,000 employees — looks like this:</p>
+
+    <ul class="timeline">
+      <li>
+        <strong>Weeks 1–3: Use case and integration audit</strong>
+        Map every workflow that touches training data. Who assigns courses? Who confirms completion? What systems receive that data downstream? This step gets skipped constantly and causes most of the problems that show up six months post-launch.
+      </li>
+      <li>
+        <strong>Weeks 4–10: Platform decision and content inventory</strong>
+        Platform selection should follow the use case audit, not precede it. Content inventory — including format, age, and technical spec of existing material — belongs in this window, not after development starts.
+      </li>
+      <li>
+        <strong>Weeks 11–20: Build, integration, and admin tooling</strong>
+        The learner-facing experience and the admin tooling need to be built in parallel. Portals that build the learner side first and then add admin features at the end typically ship with admin UX that nobody can actually use without training.
+      </li>
+      <li>
+        <strong>Weeks 21–25: Pilot with a real cohort</strong>
+        One department. Real content. Real enrollment workflows. Real manager reporting. This is not a UAT session — it's a live operational pilot with usage data collected and reviewed before the next phase.
+      </li>
+      <li>
+        <strong>Weeks 26–30: Staged rollout with support ramp-up</strong>
+        Department by department, with a designated internal point of contact in each group who can handle first-tier questions without every issue going to IT.
+      </li>
+    </ul>
+
+    <p>That's roughly seven months for a project most teams try to run in three. The difference shows up in year-two usage data — and in whether the portal is still considered a useful tool or has been quietly displaced by a WhatsApp group and a shared Google Drive.</p>
+
+    <h2><span class="h2-num">05 —</span> Choosing a development partner</h2>
+
+    <p>If the decision lands on a custom build — or a significant customisation of an open-source platform — the choice of development partner has more impact on the outcome than almost any other factor. This is especially true for the parts of the portal that aren't visible in a demo: the data model, the integration layer, the content delivery infrastructure.</p>
+
+    <div class="callout">
+      <p>A useful test: ask any prospective vendor to walk you through how they've handled HRIS integration and role-based path logic in a previous project. If the answer is vague or heavily caveated, that tells you something. Teams with genuine domain experience in corporate learning portals have specific answers to these questions — because they've hit the edge cases before.</p>
+    </div>
+
+    <p>The distinction worth making here is between teams that build web products and teams that have built learning and education platforms specifically. The technical overlap is significant — React, Node.js, REST APIs, cloud infrastructure — but the domain knowledge doesn't transfer automatically. Knowing how SCORM content behaves under different load conditions, or how to model a competency framework in a database schema that won't become a maintenance nightmare in two years, is the kind of thing that comes from having built it before.</p>
+
+    <p>For companies that want that combination — technical depth plus education domain experience — it's worth specifically looking at teams that position themselves as <a href="https://yojji.io/solutions/education-portal-development" target="_blank" rel="noopener">education portal development</a> specialists rather than generalist web agencies that "also do EdTech." The scope of questions they ask in the discovery phase tends to be a reliable signal of whether they've actually built what you need before.</p>
+
+    <h2><span class="h2-num">06 —</span> What to measure after launch</h2>
+
+    <p>Most portal launches define success as "it went live on time." That's a project management metric, not a business outcome. The metrics that actually matter start appearing in weeks four through twelve post-launch — and if you're not tracking them, you won't catch problems early enough to fix them before they become cultural.</p>
+
+    <p>Track these five things, specifically:</p>
+
+    <ol class="steps">
+      <li><strong>Return visit rate by week.</strong> Week one login rates are meaningless — they reflect novelty and mandatory training pressure. Week four and week eight rates tell you whether voluntary engagement is happening. Below 30% return after mandatory training is complete is a warning sign.</li>
+      <li><strong>Module completion rate by content type.</strong> If video completion is at 85% but document modules are at 20%, that's not a content quality issue — it's a UX issue with how non-video content is presented. Fix the presentation, not the content.</li>
+      <li><strong>Support ticket volume and category.</strong> Navigation problems and login issues in the first 30 days are normal and should be tracked as a group. If they don't decline in weeks 5–8, the onboarding experience needs work. If they level off but don't disappear, there's a systemic UX problem worth investigating.</li>
+      <li><strong>Manager dashboard adoption.</strong> If managers aren't looking at their team's progress data, the visibility feature isn't working — either the data is hard to access, the interface is confusing, or nobody told managers it existed. All three are fixable; none will fix themselves.</li>
+      <li><strong>Content update frequency by course owner.</strong> If the authoring tools aren't being used to update content, either the tools are too complicated for non-technical staff or the ownership model isn't clear. Stale content is the silent killer of portal credibility — once employees notice that the "updated 2019" tag is on the compliance module, they stop trusting everything else too.</li>
+    </ol>
+
+    <p>None of these metrics require a sophisticated analytics stack. They require someone with a dashboard and a standing meeting every two weeks to review them. That meeting is the single highest-ROI activity in the first six months after a portal launch — and it's the one that gets cut first when the project team disperses.</p>
+
+  </article>
+
+  <!-- ASIDE -->
+  <aside class="aside">
+    <div class="aside-section">
+      <div class="aside-label">In this guide</div>
+      <nav class="toc">
+        <a href="#">The architecture problem</a>
+        <a href="#">What "good" looks like in 2026</a>
+        <a href="#">Off-the-shelf vs custom</a>
+        <a href="#">Rollout timeline that works</a>
+        <a href="#">Choosing a development partner</a>
+        <a href="#">What to measure after launch</a>
+      </nav>
+    </div>
+
+    <div class="aside-section">
+      <div class="aside-label">Common failure points</div>
+      <div class="issue-card">
+        <div class="issue-card-label">What sinks most portals</div>
+        <div class="issue-item"><span class="issue-dot"></span>Integration scoped after launch</div>
+        <div class="issue-item"><span class="issue-dot"></span>No voluntary-use trigger designed</div>
+        <div class="issue-item"><span class="issue-dot"></span>Pilot phase cut under deadline pressure</div>
+        <div class="issue-item"><span class="issue-dot"></span>Admin UX built last, as an afterthought</div>
+        <div class="issue-item"><span class="issue-dot"></span>No post-launch metrics owner</div>
+        <div class="issue-item"><span class="issue-dot"></span>Content authoring too complex for HR</div>
+      </div>
+    </div>
+
+    <div class="aside-section">
+      <div class="aside-label">Need specialist help?</div>
+      <div class="aside-cta">
+        <div class="aside-cta-stripe"></div>
+        <div class="aside-cta-body">
+          <p>The article links to a team that specialises in education portal builds — worth reviewing if you're at the vendor evaluation stage.</p>
+          <a href="https://yojji.io/solutions/education-portal-development" target="_blank" rel="noopener">
+            View portal specialists &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div>&copy; 2026 PortalOps Magazine &mdash; Independent coverage of corporate learning infrastructure</div>
+  <div>
+    <a href="#">Privacy</a>&nbsp;&middot;&nbsp;
+    <a href="#">Editorial policy</a>&nbsp;&middot;&nbsp;
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
